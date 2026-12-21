@@ -15,7 +15,6 @@
     # Home Manager
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
-    home-impermanence.url = "github:nix-community/impermanence?rev=4b3e914cdf97a5b536a889e939fb2fd2b043a170";
 
     # Miscellaneous
     quickshell.url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
@@ -35,7 +34,6 @@
     impermanence,
     # Home Manager
     home-manager,
-    home-impermanence,
     # Miscellaneos
     quickshell,
     lucide,
@@ -60,7 +58,6 @@
       modules = [
         ./modules/bootstrap-home-manager/bootstrap-home-manager.nix
         ./modules/colors/colors.nix
-        "${home-impermanence}/home-manager.nix"
         lucide.homeManagerModules.default
         ./home/+severin.nix
       ];

@@ -1,5 +1,9 @@
 { lib, config, pkgs, ... }: {
 
+  imports = [
+    ./impermanence.nix
+  ];
+
   options.bootstrap-home-manager = {
     enable = lib.mkOption {
       type = lib.types.bool;

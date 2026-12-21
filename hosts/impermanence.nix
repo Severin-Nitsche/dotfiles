@@ -6,12 +6,13 @@
       "/var/lib/systemd"
       "/etc/NetworkManager/system-connections"
       "/var/lib/bluetooth"
+      "/var/log/journal" # For systemd journal debugging
     ];
     files = [
       "/etc/machine-id"
     ];
   };
-  services.journald.storage = "volatile";
+  # services.journald.storage = "volatile";
   shadowHack = {
     enable = true;
     persistLocation = "/persist";
