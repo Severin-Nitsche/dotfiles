@@ -8,7 +8,8 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "xhci_pci" "nvme" "usbhid" "usb_storage" "sd_mod" ];
+  boot.initrd.availableKernelModules = [ "xhci_pci" "nvme" "usbhid"
+    "usb_storage" "sd_mod" ];
   boot.initrd.kernelModules = [ "dm-snapshot" "cryptd" ];
   boot.initrd.custom-acpi = [
     ./SSDT5.dsl
@@ -34,11 +35,13 @@
   fileSystems."/data" = {
     device = "/dev/disk/by-label/data";
     fsType = "ext4";
+    options = [ "x-systemd.device-timeout=infinity" ];
   };
 
   fileSystems."/nix" = { 
     device = "/dev/disk/by-label/nix";
     fsType = "xfs";
+    options = [ "x-systemd.device-timeout=infinity" ];
   };
 
   fileSystems."/boot" = {
@@ -51,20 +54,26 @@
     device = "/dev/disk/by-label/persist";
     neededForBoot = true;
     fsType = "ext4";
+    options = [ "x-systemd.device-timeout=infinity" ];
   };
 
   fileSystems."/persist/home" = {
     device = "/dev/disk/by-label/home";
     fsType = "ext4";
+    options = [ "x-systemd.device-timeout=infinity" ];
   };
 
   fileSystems."/nix/var/nix/builds" = {
     device = "/dev/disk/by-label/build";
     fsType = "ext4";
+    options = [ "x-systemd.device-timeout=infinity" ];
   };
 
   swapDevices = [ 
-    { device = "/dev/disk/by-label/swap"; }
+    { 
+      device = "/dev/disk/by-label/swap"; 
+      options = [ "x-systemd.device-timeout=infinity" ];
+    }
   ];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
