@@ -20,7 +20,6 @@
       experimental-features = [
         "nix-command"
         "flakes"
-        "auto-allocate-uids"
       ];
       substituters = [
         "https://nix-community.cachix.org"
@@ -77,7 +76,8 @@
   };
 
   # Enable systemd-homed
-  services.homed.enable = true;
+  # services.homed.enable = true;
+  # Something warns about high system uids
 
   # Packages installed in system profile.
   environment.systemPackages = with pkgs; [
